@@ -113,9 +113,9 @@ function getImage(sprites) {
  * @returns {string}
  */
 function formatHeight(decimeters) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // diviser par 10, 1 chiffre après la virgule, point → virgule, + " m"
+  return (decimeters / 10).toFixed(1).replace('.', ',') + ' m';
 }
-
 /**
  * ★★ formatWeight : le poids en kilos, à la française.
  *
@@ -131,7 +131,8 @@ function formatHeight(decimeters) {
  * @returns {string}
  */
 function formatWeight(hectograms) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // diviser par 10, 1 chiffre après la virgule, point → virgule, + " kg"
+  return (hectograms / 10).toFixed(1).replace('.', ',') + ' kg';
 }
 
 /**
