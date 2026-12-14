@@ -28,8 +28,8 @@ let team = [];
  * @returns {boolean}
  */
 function isInTeam(id) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « isInTeam ».
-  return false;
+  // est-ce que team contient cet id ?
+  return team.includes(id);
 }
 
 /**
@@ -46,7 +46,7 @@ function isInTeam(id) {
  * @param {number} id
  */
 function removeFromTeam(id) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « removeFromTeam ».
+  team = team.filter((memberId) => memberId !== id);
 }
 
 /**
@@ -66,9 +66,21 @@ function removeFromTeam(id) {
  * @returns {{ok: boolean, message: string}}
  */
 function addToTeam(id) {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « addToTeam ».
-}
+  // retrouver le pokémon pour avoir son nom
+  const pokemon = allPokemons.find((item) => item.id === id);
 
+  // déjà dans l'équipe ?
+  if (isInTeam(id)) {
+    return { ok: false, message: pokemon.name + ' est déjà dans votre équipe.' };
+  }
+  // équipe pleine ?
+  if (team.length >= TEAM_MAX) {
+    return { ok: false, message: 'Équipe complète (6/6) : retirez un Pokémon depuis Mon équipe.' };
+  }
+  // sinon on l'ajoute à la fin
+  team.push(id);
+  return { ok: true, message: pokemon.name + ' rejoint votre équipe !' };
+}
 /**
  * Fourni : affiche un message sous le bouton de la fiche (caché quand il est vide).
  *   showDetailMessage("Carapuce rejoint votre équipe !") l'affiche, showDetailMessage("") le cache.
