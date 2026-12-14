@@ -56,7 +56,39 @@ const sortButton = document.querySelector('#sort'); // le bouton de tri (# ou A)
  * @returns {HTMLLIElement}
  */
 function createCard(pokemon) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « createCard ».
+  // créer le bouton de la carte
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'card';
+  button.dataset.id = pokemon.id;
+
+  // créer le numéro
+  const number = document.createElement('span');
+  number.className = 'card-number';
+  number.textContent = '#' + pokemon.number;
+
+  // créer l'image
+  const image = document.createElement('img');
+  image.className = 'card-image';
+  image.src = pokemon.image;
+  image.alt = '';
+  image.width = 72;
+  image.height = 72;
+
+  // créer le nom
+  const name = document.createElement('span');
+  name.className = 'card-name';
+  name.textContent = pokemon.name;
+
+  // mettre les trois dans le bouton
+  button.append(number);
+  button.append(image);
+  button.append(name);
+
+  // mettre le bouton dans un li et le renvoyer
+  const li = document.createElement('li');
+  li.append(button);
+  return li;
 }
 
 /**
