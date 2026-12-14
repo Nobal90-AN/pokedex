@@ -261,9 +261,13 @@ function getAbilities(rawAbilities, abilitiesList) {
  * @returns {{key: string, label: string, value: number}[]}
  */
 function getStats(rawStats) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
+  // pour chaque stat, renvoyer { key, label, value }
+  return rawStats.map((s) => ({
+    key: s.stat,                  // "hp"
+    label: STAT_LABELS[s.stat],   // "PV", lu dans STAT_LABELS en haut du fichier
+    value: s.base_stat,           // 44
+  }));
 }
-
 /**
  * ★★ toPokemon : l'assemblage. Transforme un Pokémon brut en Pokémon propre (voir le type Pokemon
  * en bas du fichier) en appelant tes fonctions, une par champ.
