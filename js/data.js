@@ -39,8 +39,8 @@ const STAT_LABELS = {
  * @returns {string}
  */
 function formatNumber(id) {
-  // 1. transformer le nombre en texte : 7 → "7"
-  // 2. compléter avec des "0" à gauche jusqu'à 3 caractères : "7" → "007"
+  //  transformer le nombre en texte : 7 → "7"
+  //  compléter avec des "0" à gauche jusqu'à 3 caractères : "7" → "007"
   return String(id).padStart(3, '0');
 }
 
@@ -63,9 +63,9 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // 1 trouver l'élément "fr"
+  // trouver l'élément "fr"
   const french = names.find((item) => item.language === "fr" );
-  // 2 s'il existe le nom, sinon ""
+  // s'il existe le nom, sinon ""
   if (french) {
     return french.name;
   }
@@ -160,7 +160,12 @@ function formatWeight(hectograms) {
  * @returns {string}
  */
 function getDescription(descriptions) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  // garder les descriptions en fr
+  const french = descriptions.filter((item) => item.language === 'fr');
+  // prendre la plus récente
+  const last = french[french.length - 1];
+  // lire et remplacer par des espaces
+  return last.TEXTE.replace(/\s+/g, ' ');
 }
 
 /**
