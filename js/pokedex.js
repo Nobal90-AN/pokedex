@@ -62,6 +62,11 @@ function createCard(pokemon) {
   button.className = 'card';
   button.dataset.id = pokemon.id;
 
+ // si le pokémon est dans l'équipe, marquer la carte
+  if (isInTeam(pokemon.id)) {
+    button.classList.add('card-in-team');
+  }
+  
   // créer le numéro
   const number = document.createElement('span');
   number.className = 'card-number';
