@@ -337,9 +337,9 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
  * @returns {Promise<any>}
  */
 async function fetchJson(fileName) {
-  // 1. télécharger le fichier : DATA_URL + nom du fichier
+  // télécharger le fichier : DATA_URL + nom du fichier
   const response = await fetch(DATA_URL + fileName);
-  // 2. si le serveur répond une erreur (404, 500…), lancer une erreur
+  // si le serveur répond une erreur (404, 500…), lancer une erreur
   if (!response.ok) {
     throw new Error(`Impossible de charger ${fileName}`);
   }
