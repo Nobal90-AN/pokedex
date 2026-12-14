@@ -65,7 +65,7 @@ function formatNumber(id) {
 function getFrenchName(names) {
   // trouver l'élément "fr"
   const french = names.find((item) => item.language === "fr" );
-  // s'il existe le nom, sinon ""
+  //  s'il existe le nom, sinon ""
   if (french) {
     return french.name;
   }
@@ -159,13 +159,18 @@ function formatWeight(hectograms) {
  * @param {{flavor_text: string, language: string, version: string}[]} descriptions
  * @returns {string}
  */
+
 function getDescription(descriptions) {
   // garder les descriptions en fr
   const french = descriptions.filter((item) => item.language === 'fr');
+  // aucune description fr → ""
+  if (french.length === 0) {
+    return '';
+  }
   // prendre la plus récente
   const last = french[french.length - 1];
-  // lire et remplacer par des espaces
-  return last.TEXTE.replace(/\s+/g, ' ');
+  // enlever les espaces au début et à la fin
+  return last.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
 /**
