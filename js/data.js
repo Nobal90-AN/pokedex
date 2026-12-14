@@ -63,9 +63,14 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  // 1 trouver l'élément "fr"
+  const french = names.find((item) => item.language === "fr" );
+  // 2 s'il existe le nom, sinon ""
+  if (french) {
+    return french.name;
+  }
+  return '';
 }
-
 /**
  * ★ getImage : l'adresse de la grande illustration officielle.
  *
