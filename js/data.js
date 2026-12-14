@@ -39,7 +39,9 @@ const STAT_LABELS = {
  * @returns {string}
  */
 function formatNumber(id) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+  // 1. transformer le nombre en texte : 7 → "7"
+  // 2. compléter avec des "0" à gauche jusqu'à 3 caractères : "7" → "007"
+  return String(id).padStart(3, '0');
 }
 
 /**
