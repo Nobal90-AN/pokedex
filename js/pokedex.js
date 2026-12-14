@@ -151,20 +151,32 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-   // mettre la recherche au même format que les noms
+  // mettre la recherche au même format que les noms
   const query = normalize(criteria.query);
-  // garder les pokémon dont le nom contient la recherche
+
+  // enlever le # éventuel : "#007" → "007"
+  const digits = query.replace('#', '');
+  // est-ce que la recherche est un nombre ?
+  const isNumber = digits !== '' && !isNaN(digits);
+
+  // garder les pokémon qui correspondent (par numéro ou par nom)
   const found = allPokemons.filter((pokemon) => {
+    if (isNumber) {
+      return pokemon.id === Number(digits);
+    }
     return normalize(pokemon.name).includes(query);
   });
+
   // faire une copie pour ne pas changer allPokemons
   const copy = [...found];
+
   // trier par nom ou par numéro
   if (criteria.sort === 'name') {
     copy.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   } else {
     copy.sort((a, b) => a.id - b.id);
   }
+
   return copy;
 }
 
