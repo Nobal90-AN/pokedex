@@ -337,9 +337,15 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
  * @returns {Promise<any>}
  */
 async function fetchJson(fileName) {
-  // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « fetchJson ».
+  // 1. télécharger le fichier : DATA_URL + nom du fichier
+  const response = await fetch(DATA_URL + fileName);
+  // 2. si le serveur répond une erreur (404, 500…), lancer une erreur
+  if (!response.ok) {
+    throw new Error(`Impossible de charger ${fileName}`);
+  }
+  // 3. convertir le JSON et le renvoyer
+  return await response.json();
 }
-
 /**
  * ★★★ loadPokedex : charge les trois fichiers et renvoie les 151 Pokémon propres.
  * C'est la fonction que main.js appelle au démarrage de la page.
@@ -359,8 +365,10 @@ async function fetchJson(fileName) {
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
-  // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « loadPokedex ».
-  return [];
+  const rawPokemons = await fetchJson('pokemons.json');
+  const typesList = await fetchJson('types.json');
+  const abilitiesList = await fetchJson('abilities.json');
+  return rawPokemons.map((raw) => toPokemon(raw, typesList, abilitiesList));
 }
 
 /**
