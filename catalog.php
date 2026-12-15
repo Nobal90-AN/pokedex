@@ -12,11 +12,11 @@ $pokemons = [
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
 
-// TODO 4 ★★ À toi de jouer : colle ici le haut de la page (partials/header.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 4 ».
+require __DIR__ . '/partials/header.php';
 ?>
-<p class="status"><!-- TODO 1 ★ À toi de jouer : le nombre de Pokémon de $pokemons. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 1 ». --> Pokémon</p>
+<p class="status"><?=count($pokemons) ?> Pokémon</p>
 <ul class="grid">
-  <!-- TODO 2 ★ À toi de jouer : une carte par Pokémon, avec une boucle foreach autour du <li> ci-dessous. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 2 ». -->
+<?php foreach ($pokemons as $pokemon): ?>
   <li>
     <div class="card">
       <!-- TODO 3 ★ À toi de jouer : le numéro sur trois chiffres, à la place de 001. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 3 ». -->
@@ -25,5 +25,6 @@ $pokemons = [
       <span class="card-name">Bulbizarre</span>
     </div>
   </li>
+  <?php endforeach; ?>
 </ul>
-<?php // TODO 5 ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 5 ». ?>
+<?php require __DIR__ . '/partials/footer.php'; ?>
