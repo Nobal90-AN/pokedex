@@ -62,8 +62,6 @@ function toPokemon(array $row, array $types, array $abilities): array
 
 /**
  * Fourni : les capacités de tous les Pokémon, en une seule requête, rangées par Pokémon.
- * C'est le modèle de findTypesById(), juste en dessous.
- *   [1 => ['Engrais', 'Chlorophylle'], 2 => ['Engrais', 'Chlorophylle'], ...]
  */
 function findAbilitiesById(PDO $db): array
 {
@@ -80,15 +78,6 @@ function findAbilitiesById(PDO $db): array
 
 /**
  * ★ findAllPokemons : tous les Pokémon, du n° 1 au n° 151, chacun au format propre de lundi.
- *
- * Reçoit : la connexion PDO.
- * Renvoie : un tableau de 151 Pokémon propres, rangés par numéro.
- *   [['id' => 1, 'number' => '001', 'name' => 'Bulbizarre', 'types' => [...], ...], ...]
- * Règles :
- *   - une seule requête sur la table pokemon, triée par id ;
- *   - chaque ligne passe par toPokemon() (fourni), avec ses types et ses capacités,
- *     déjà récupérés en haut de la fonction ($typesById et $abilitiesById, rangés par id) ;
- *   - un Pokémon sans type ni capacité reçoit un tableau vide, pas une erreur.
  */
 function findAllPokemons(PDO $db): array
 {
@@ -96,40 +85,50 @@ function findAllPokemons(PDO $db): array
     $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
-    // TODO 2 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 2 ».
+    // pour chaque ligne de la table pokemon, triée par id
+    foreach ($db->query('SELECT * FROM pokemon ORDER BY id') as $row) {
+        $id = $row['id'];
+        // fabriquer le Pokémon propre avec ses types et ses capacités (vide si aucun)
+        $pokemons[] = toPokemon($row, $typesById[$id] ?? [], $abilitiesById[$id] ?? []);
+    }
     return $pokemons;
 }
 
 /**
  * ★★ findTypesById : les types de tous les Pokémon, en une seule requête, rangés par Pokémon.
- *
- * Reçoit : la connexion PDO.
- * Renvoie : pour chaque id de Pokémon, la liste de ses types, chacun avec sa clé anglaise et son nom français.
- *   [1 => [['key' => 'grass', 'label' => 'Plante'], ['key' => 'poison', 'label' => 'Poison']], 4 => [...], ...]
- * Règles :
- *   - même modèle que findAbilitiesById(), juste au-dessus, avec les tables pokemon_type et type ;
- *   - les types d'un Pokémon gardent leur ordre (la colonne slot) : le premier colore la fiche.
  */
 function findTypesById(PDO $db): array
 {
     $typesById = [];
-    // TODO 3 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 3 ».
+    // jointure : la table de liaison pokemon_type + le libellé français de la table type
+    $sql = 'SELECT pt.pokemon_id, t.type_key, t.label
+            FROM pokemon_type pt
+            JOIN type t ON t.type_key = pt.type_key
+            ORDER BY pt.pokemon_id, pt.slot';
+    foreach ($db->query($sql) as $row) {
+        // ranger chaque type dans la case de son Pokémon
+        $typesById[$row['pokemon_id']][] = [
+            'key' => $row['type_key'],
+            'label' => $row['label'],
+        ];
+    }
     return $typesById;
 }
 
 /**
  * ★★★ findPokemon : un seul Pokémon, au format propre, ou null si cet id n'existe pas.
- *
- * Reçoit : la connexion PDO et l'id d'un Pokémon.
- *   25
- * Renvoie : le Pokémon propre (le même format que dans findAllPokemons), ou null.
- * Règles :
- *   - l'id vient de l'adresse (api/pokemon.php?id=25), donc de l'utilisateur : une requête préparée,
- *     l'id ne va jamais dans le texte du SQL ;
- *   - pour ses types et ses capacités, le plus simple suffit : findTypesById($db)[$id] ?? [].
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    // TODO 4 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 4 ».
-    return null;
+    // requête préparée : l'id ne va jamais dans le texte du SQL
+    $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch();
+
+    // aucun Pokémon avec cet id
+    if ($row === false) {
+        return null;
+    }
+
+    return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }
