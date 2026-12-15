@@ -28,8 +28,16 @@ function getTeam(): array
  */
 function findPokemonName(PDO $db, int $id): ?string
 {
-    // TODO 3 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 3 ».
-    return null;
+    // requête préparée : l'id ne va jamais dans le texte du SQL
+    $statement = $db->prepare('SELECT name FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch();
+
+    // aucun Pokémon avec cet id
+    if ($row === false) {
+        return null;
+    }
+    return $row['name'];
 }
 
 /**
@@ -50,11 +58,28 @@ function findPokemonName(PDO $db, int $id): ?string
  */
 function addToTeam(PDO $db, int $id): array
 {
-    // TODO 4 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 4 ».
-    // TODO 6 ★★ À toi de jouer (après le TODO 5) : les deux règles de lundi. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 6 ».
-    return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
-}
+    // le Pokémon existe-t-il ?
+    $name = findPokemonName($db, $id);
+    if ($name === null) {
+        return ['ok' => false, 'message' => "Ce Pokémon n'existe pas."];
+    }
 
+    $team = getTeam();
+
+    // déjà dans l'équipe ?
+    if (in_array($id, $team, true)) {
+        return ['ok' => false, 'message' => "$name est déjà dans votre équipe."];
+    }
+    // équipe pleine ?
+    if (count($team) >= TEAM_MAX) {
+        return ['ok' => false, 'message' => 'Équipe complète (6/6) : retirez un Pokémon depuis Mon équipe.'];
+    }
+
+    // sinon on l'ajoute à la fin
+    $team[] = $id;
+    $_SESSION['team'] = $team;
+    return ['ok' => true, 'message' => "$name rejoint votre équipe !"];
+}
 /**
  * ★ removeFromTeam : retire un Pokémon de l'équipe de la session.
  *
@@ -68,5 +93,7 @@ function addToTeam(PDO $db, int $id): array
  */
 function removeFromTeam(int $id): void
 {
-    // TODO 5 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 5 ».
+    // garder tous les id sauf celui-là, puis renuméroter 0, 1, 2…
+    $team = array_filter(getTeam(), fn($memberId) => $memberId !== $id);
+    $_SESSION['team'] = array_values($team);
 }
