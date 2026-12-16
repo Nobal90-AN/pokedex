@@ -6,13 +6,14 @@ require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/pokemon.php';
 
+// filter_var donne le nombre entier, ou false pour "abc", "1 OR 1=1"…
 $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
-if ($id === false || $id === null) {
-    sendJson(['error' => 'Identifiant invalide.'], 400);
+if ($id === false) {
+    sendJson(['error' => 'Paramètre id manquant ou invalide.'], 400);
 }
+
 $pokemon = findPokemon(getDb(), $id);
 if ($pokemon === null) {
-    sendJson(['error' => 'Pokémon introuvable.'], 404);
+    sendJson(['error' => "Aucun Pokémon n'a ce numéro."], 404);
 }
 sendJson($pokemon);
-

@@ -9,16 +9,15 @@ require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/team.php';
 
-// démarrer la session : $_SESSION garde l'équipe d'une requête à l'autre
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     sendJson(['team' => getTeam()]);
 }
 
-// lire l'action et l'id envoyés par le JavaScript
 $action = $_POST['action'] ?? '';
-$id = (int) ($_POST['id'] ?? 0);
+// filter_var : le nombre entier, ou false (donc 0) pour "abc", "1 OR 1=1"…
+$id = (int) filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 
 if ($action === 'add') {
     $result = addToTeam(getDb(), $id);

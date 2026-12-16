@@ -6,9 +6,7 @@ require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
-// TODO 3 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « TODO 3 ».
-//   Une requête qui donne une ligne par membre d'équipe, l'équipe la plus récente en premier, les membres dans leur ordre,
-//   avec ces colonnes : id, name, created_at (de l'équipe), pokemon_id et pokemon_name.
+// Une ligne par membre : les trois tables reliées par leurs clés.
 $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon_name
         FROM team t
         JOIN team_member m ON m.team_id = t.id
