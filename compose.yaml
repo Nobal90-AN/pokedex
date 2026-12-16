@@ -22,6 +22,7 @@ services:
 
   app:
     build: .
+    image: nobal90/pokedex:1.0
     ports:
       - "8080:80"
     environment:
@@ -30,6 +31,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      - ./:/var/www/html/
+      - ./config.docker.php:/var/www/html/config.php:ro
 
 volumes:
   db-data:
